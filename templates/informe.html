@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Informe de Vehículos</h1>
+
+<!-- Formulario de búsqueda -->
+<form method="get" class="mb-4 d-flex flex-wrap gap-2">
+  <input type="date" name="fecha" value="{{ request.args.get('fecha', '') }}" class="form-control" placeholder="Fecha">
+  <input type="text" name="placa" value="{{ request.args.get('placa', '') }}" class="form-control" placeholder="Placa">
+  <input type="text" name="modelo" value="{{ request.args.get('modelo', '') }}" class="form-control" placeholder="Modelo">
+  <button type="submit" class="btn btn-primary">Filtrar</button>
+  <a href="{{ url_for('informe') }}" class="btn btn-link">Limpiar</a>
+</form>
+
+<!-- Resultados agrupados por fecha con acordeón -->
+{% if agrupado %}
+<div class="accordion" id="accordionInforme">
+  {% for fecha, data in agrupado.items() %}
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading-{{ loop.index }}">
+        <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="collapse-{{ loop.index }}">
+          {{ fecha }} — {{ data.contador }} servicio{{ 's' if data.contador != 1 }}
+        </button>
+      </h2>
+      <div id="collapse-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" aria-labelledby="heading-{{ loop.index }}" data-bs-parent="#accordionInforme">
+        <div class="accordion-body">
+          {% for item in data.registros %}
+            <div class="border rounded p-2 mb-3">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <strong>Placa:</strong> {{ item.placa }}<br>
+                  <strong>Modelo:</strong> {{ item.modelo }}<br>
+                  <strong>Lavador:</strong> {{ item.lavador }}<br>
+                  <strong>Total:</strong> ${{ '%.2f'|format(item.total) }}
+                </div>
+                <div class="text-end">
+                  <a href="{{ url_for('detalle', id=item.id) }}" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+  <p class="text-muted">No se encontraron resultados.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-4xl font-extrabold mb-8 text-[#044167] text-center">Detalles del Servicio</h1>
+
+<div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-gray-300 p-8">
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+    <div class="flex items-center gap-4 bg-blue-50 p-5 rounded-xl shadow-sm border border-blue-200">
+      <div class="text-3xl">🚗</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Placa</h2>
+        <p class="text-xl font-medium">{{ servicio.placa }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 bg-blue-50 p-5 rounded-xl shadow-sm border border-blue-200">
+      <div class="text-3xl">📋</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Modelo</h2>
+        <p class="text-xl font-medium">{{ servicio.modelo }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 bg-green-50 p-5 rounded-xl shadow-sm border border-green-200">
+      <div class="text-3xl">👤</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Cliente</h2>
+        <p class="text-lg">{{ servicio.nombre }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 bg-green-50 p-5 rounded-xl shadow-sm border border-green-200">
+      <div class="text-3xl">📞</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Teléfono</h2>
+        <p class="text-lg">{{ servicio.telefono }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 bg-yellow-50 p-5 rounded-xl shadow-sm border border-yellow-200">
+      <div class="text-3xl">🧹</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Lavador</h2>
+        <p class="text-lg">{{ servicio.lavador }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 bg-yellow-50 p-5 rounded-xl shadow-sm border border-yellow-200">
+      <div class="text-3xl">📅</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Fecha de registro</h2>
+        <p class="text-lg">{{ servicio.fecha }}</p>
+      </div>
+    </div>
+
+    {% if servicio.inicio_lavado %}
+    <div class="flex items-center gap-4 bg-purple-50 p-5 rounded-xl shadow-sm border border-purple-200">
+      <div class="text-3xl">⏱️</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Inicio de lavado</h2>
+        <p class="text-lg">{{ servicio.inicio_lavado }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if servicio.fin_lavado %}
+    <div class="flex items-center gap-4 bg-purple-50 p-5 rounded-xl shadow-sm border border-purple-200">
+      <div class="text-3xl">✅</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Fin de lavado</h2>
+        <p class="text-lg">{{ servicio.fin_lavado }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 bg-purple-50 p-5 rounded-xl shadow-sm border border-purple-200">
+      <div class="text-3xl">⏳</div>
+      <div>
+        <h2 class="text-[#044167] font-semibold text-lg mb-1">Duración</h2>
+        <p class="text-lg">{{ servicio.duracion }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <div class="mt-12 text-center">
+    <p class="inline-block bg-green-100 text-green-800 font-extrabold text-4xl px-10 py-4 rounded-full shadow-lg border border-green-300">
+      Total: ${{ '%.2f'|format(servicio.total) }}
+    </p>
+  </div>
+
+</div>
+{% endblock %}

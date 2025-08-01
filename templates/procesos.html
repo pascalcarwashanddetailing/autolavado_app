@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Procesos</h1>
+
+<!-- Navegación de pestañas -->
+<ul class="nav nav-tabs" id="procesosTabs" role="tablist">
+  {% for estado in procesos.keys() %}
+    <li class="nav-item" role="presentation">
+      <button class="nav-link {% if loop.first %}active{% endif %}" id="tab-{{ estado }}" data-bs-toggle="tab" data-bs-target="#contenido-{{ estado }}" type="button" role="tab">
+        {{ estado }}
+      </button>
+    </li>
+  {% endfor %}
+</ul>
+
+<!-- Contenido de cada pestaña -->
+<div class="tab-content mt-3" id="procesosTabsContent">
+  {% for estado, items in procesos.items() %}
+    <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="contenido-{{ estado }}" role="tabpanel">
+
+      {% if estado == 'Pagado' %}
+  {% if items %}
+    {% set agrupados = {} %}
+    {% set totales_por_fecha = {} %}
+    {% for item in items %}
+      {% set fecha_limpia = item.fecha.split(' ')[0] %}
+      {% if fecha_limpia not in agrupados %}
+        {% set _ = agrupados.update({fecha_limpia: [item]}) %}
+        {% set _ = totales_por_fecha.update({fecha_limpia: item.total}) %}
+      {% else %}
+        {% set _ = agrupados[fecha_limpia].append(item) %}
+        {% set _ = totales_por_fecha.update({fecha_limpia: totales_por_fecha[fecha_limpia] + item.total}) %}
+      {% endif %}
+    {% endfor %}
+
+    <div class="accordion" id="accordionPagado">
+      {% for fecha, lista in agrupados.items() %}
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="heading-{{ loop.index }}">
+            <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="collapse-{{ loop.index }}">
+              {{ fecha }} — Total del día: <span class="text-green-600 font-bold">${{ '%.2f' | format(totales_por_fecha[fecha]) }}</span>
+            </button>
+          </h2>
+          <div id="collapse-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" aria-labelledby="heading-{{ loop.index }}" data-bs-parent="#accordionPagado">
+            <div class="accordion-body">
+              {% for item in lista %}
+                <div class="border rounded p-2 mb-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <strong>Placa:</strong> {{ item.placa }}<br>
+                      <strong>Cliente:</strong> {{ item.nombre }}<br>
+                      <strong>Modelo:</strong> {{ item.modelo }}<br>
+                      <strong>Total:</strong> ${{ item.total }}<br>
+                      <small class="text-muted">Registrado: {{ item.fecha }}</small>
+                      {% if item.hora_inicio %}
+                        <br><small class="text-muted">Inicio: {{ item.hora_inicio }}</small>
+                      {% endif %}
+                      {% if item.hora_fin %}
+                        <br><small class="text-muted">Fin: {{ item.hora_fin }}</small>
+                      {% endif %}
+                    </div>
+                    <div class="text-end">
+                      <!-- Botón WhatsApp -->
+                      {% set mensaje_whatsapp = "Carwash & Detailing Pascal\nFecha: " ~ fecha ~ "\nVehículo: " ~ item.modelo ~ " - " ~ item.placa ~ "\n\n¡Hola! Te compartimos el detalle de tu orden:\n" ~ item.servicios ~ "\n------------------------\nTotal: $" ~ item.total ~ "\n\nGuarda este número para futuras promociones o para agendar algún servicio extenso.\n¡Gracias por tu visita, vuelve pronto!" %}
+                      <a href="https://wa.me/52{{ item.telefono | replace(' ', '') }}?text={{ mensaje_whatsapp | urlencode }}" target="_blank" class="btn btn-success btn-sm mb-2">WhatsApp</a>
+                      <a href="{{ url_for('detalle_servicio', lavado_id=item.id) }}" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No hay procesos pagados.</p>
+  {% endif %}
+{% else %}
+        {% if items %}
+          <div class="list-group">
+            {% for item in items %}
+              <div class="list-group-item mb-2 border rounded">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>Placa:</strong> {{ item.placa }}<br>
+                    <strong>Cliente:</strong> {{ item.nombre }}<br>
+                    <strong>Modelo:</strong> {{ item.modelo }}<br>
+                    <strong>Total:</strong> ${{ item.total }}<br>
+                    <small class="text-muted">Registrado: {{ item.fecha }}</small>
+                    {% if item.hora_inicio %}
+                      <br><small class="text-muted">Inicio: {{ item.hora_inicio }}</small>
+                    {% endif %}
+                    {% if item.hora_fin %}
+                      <br><small class="text-muted">Fin: {{ item.hora_fin }}</small>
+                    {% endif %}
+                  </div>
+                  <div class="text-end">
+
+                    {% if estado in ['Recibido', 'Lavando'] %}
+                      {% set mensaje_whatsapp = "Carwash & Detailing Pascal" %}
+                    {% elif estado == 'Terminado' %}
+                      {% set mensaje_whatsapp = "Carwash & Detailing Pascal\n¡Hola! Tu " ~ item.modelo ~ " con placa " ~ item.placa ~ " ya está listo para recogerlo.\nA partir de haber recibido este mensaje, le solicitamos que lo recogan lo más pronto posible, en caso de extenderse se cobrará estacionamiento." %}
+                    {% else %}
+                      {% set mensaje_whatsapp = "Carwash & Detailing Pascal" %}
+                    {% endif %}
+
+                    <a href="https://wa.me/52{{ item.telefono | replace(' ', '') }}?text={{ mensaje_whatsapp | urlencode }}" target="_blank" class="btn btn-info btn-sm mb-2">WhatsApp</a>
+
+                    <form action="/cambiar_estado/{{ item.id }}" method="post" class="mb-1">
+                      <button class="btn btn-sm btn-primary">Cambiar estado</button>
+                    </form>
+                    <a href="{{ url_for('editar_lavado') }}?id={{ item.id }}" class="btn btn-primary">Editar</a>
+                    <a href="{{ url_for('detalle_servicio', lavado_id=item.id) }}" class="text-sm text-blue-600 hover:underline">Ver detalles</a>
+                    <form action="/eliminar_servicio/{{ item.id }}" method="post" onsubmit="return confirm('¿Estás seguro?')">
+                      <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted">No hay procesos en este estado.</p>
+        {% endif %}
+      {% endif %}
+
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

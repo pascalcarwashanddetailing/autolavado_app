@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registrar lavado</title>
+</head>
+<body>
+    <h1>Registrar nuevo lavado</h1>
+    <form method="post">
+        <label>Placa del auto:</label><br>
+        <input type="text" name="placa" required><br><br>
+
+        <label>Tipo de lavado:</label><br>
+        <input type="text" name="tipo" required><br><br>
+
+        <label>Lavador:</label><br>
+<select name="lavador" required>
+    <option value="" disabled selected>Selecciona un lavador</option>
+    <option value="01">01</option>
+    <option value="02">02</option>
+    <option value="03">03</option>
+    <option value="04">04</option>
+    <option value="05">05</option>
+    <option value="06">06</option>
+    <option value="07">07</option>
+    <option value="08">08</option>
+    <option value="09">09</option>
+    <option value="10">10</option>
+</select><br><br>
+
+
+        <button type="submit">Guardar lavado</button>
+    </form>
+    <br>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-8 text-[#044167] text-center">Detalle del Servicio</h1>
+
+<div class="bg-white rounded-3xl shadow-xl p-8 max-w-3xl mx-auto border border-gray-300 space-y-8">
+
+  <!-- Información del vehículo y cliente -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div class="bg-blue-50 p-5 rounded-xl shadow-sm border border-blue-200">
+      <h2 class="text-[#044167] font-semibold text-lg mb-3 flex items-center gap-2">🚗 Placa</h2>
+      <p class="text-xl font-medium">{{ lavado['placa'] }}</p>
+    </div>
+
+    {% if cliente %}
+    <div class="bg-green-50 p-5 rounded-xl shadow-sm border border-green-200 space-y-2">
+      <h2 class="text-[#044167] font-semibold text-lg mb-3 flex items-center gap-2">👤 Cliente</h2>
+      <p><span class="font-semibold">Nombre:</span> {{ cliente['nombre'] }}</p>
+      <p><span class="font-semibold">Teléfono:</span> {{ cliente['telefono'] }}</p>
+      <p><span class="font-semibold">Modelo:</span> {{ cliente['modelo'] }}</p>
+      <p><span class="font-semibold">Tipo de Vehículo:</span> {{ cliente['tipo_vehiculo'] }}</p>
+    </div>
+    {% else %}
+    <div class="bg-red-100 p-5 rounded-xl border border-red-300 text-red-700 font-semibold">
+      Cliente no encontrado.
+    </div>
+    {% endif %}
+  </div>
+
+  <hr class="border-gray-300" />
+
+  <!-- Información del servicio -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div class="bg-yellow-50 p-5 rounded-xl shadow-sm border border-yellow-200 space-y-3">
+      <h2 class="text-[#044167] font-semibold text-lg mb-3 flex items-center gap-2">🧹 Servicio</h2>
+      <p><span class="font-semibold">Lavador:</span> {{ lavado['lavador'] }}</p>
+      <p><span class="font-semibold">Servicios:</span> {{ lavado['servicios'] }}</p>
+      <p><span class="font-semibold">Estado:</span> {{ lavado['estado'] }}</p>
+      <p><span class="font-semibold">Total:</span> <span class="text-green-600 font-bold">${{ '%.2f'|format(lavado['total']) }}</span></p>
+    </div>
+
+    <div class="bg-purple-50 p-5 rounded-xl shadow-sm border border-purple-200 space-y-3">
+      <h2 class="text-[#044167] font-semibold text-lg mb-3 flex items-center gap-2">⏰ Tiempos</h2>
+      <p><span class="font-semibold">Hora de Registro:</span> {{ lavado['fecha'] }}</p>
+      <p><span class="font-semibold">Hora de Inicio:</span> {{ lavado['hora_inicio'] or '---' }}</p>
+      <p><span class="font-semibold">Hora de Finalización:</span> {{ lavado['hora_fin'] or '---' }}</p>
+      {% if duracion %}
+        <p><span class="font-semibold">Duración:</span> {{ duracion }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="text-center mt-8">
+    <a href="{{ url_for('procesos') }}" class="inline-block bg-[#044167] text-white px-6 py-3 rounded-xl hover:bg-[#035a8a] transition">
+      ← Volver
+    </a>
+  </div>
+
+</div>
+{% endblock %}

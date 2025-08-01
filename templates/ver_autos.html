@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Autos Registrados</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background-color: #f4f4f4;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: #fff;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        a {
+            display: block;
+            margin-bottom: 1rem;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h2>Autos Registrados</h2>
+    <a href="/">← Volver al inicio</a>
+
+    <input type="text" id="buscador" placeholder="Buscar por placa, modelo o nombre..." class="p-2 rounded border w-full mb-4">
+
+
+    <table>
+  <thead>
+    <tr>
+      <th>Placa</th>
+      <th>Nombre</th>
+      <th>Teléfono</th>
+      <th>Modelo</th>
+      <th>Tipo de Vehículo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for auto in autos %}
+      <tr>
+        <td>{{ auto['placa'] }}</td>
+        <td>{{ auto['nombre'] }}</td>
+        <td>{{ auto['telefono'] }}</td>
+        <td>{{ auto['modelo'] }}</td>
+        <td>{{ auto['tipo_vehiculo'] }}</td>
+        <td>
+          <a href="{{ url_for('editar_auto', placa=auto['placa']) }}">Editar</a> |
+          <form action="{{ url_for('eliminar_auto') }}" method="post" onsubmit="return confirm('¿Estás seguro?')">
+            <input type="hidden" name="placa" value="{{ auto['placa'] }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+          </form>
+
+
+
+
+
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+
+<script>
+document.getElementById('buscador').addEventListener('input', function () {
+    const filtro = this.value.toLowerCase();
+    const filas = document.querySelectorAll('#tabla-autos tbody tr');
+
+    filas.forEach(fila => {
+        const texto = fila.textContent.toLowerCase();
+        fila.style.display = texto.includes(filtro) ? '' : 'none';
+    });
+});
+</script>
+
+
+</body>
+</html>

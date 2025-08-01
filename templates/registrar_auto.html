@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4 text-primary">Registrar Auto Nuevo</h2>
+    <form method="POST" class="bg-white p-4 rounded shadow mx-auto" style="max-width: 500px;">
+        <div class="mb-3">
+            <label class="form-label">Placa:</label>
+            <input type="text" name="placa" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nombre del Cliente:</label>
+            <input type="text" name="nombre" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono:</label>
+            <input type="text" name="telefono" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Modelo:</label>
+            <input type="text" name="modelo" class="form-control">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Tipo de Vehículo:</label>
+            <select name="tipo_vehiculo" class="form-select" required>
+                <option value="" disabled selected>Selecciona tipo</option>
+                <option value="auto">Auto</option>
+                <option value="cam chica">Camioneta chica</option>
+                <option value="cam mediana">Camioneta mediana</option>
+                <option value="cam grande">Camioneta grande</option>
+                <option value="moto">Moto</option>
+                <option value="razer">Razer</option>
+                <option value="urvan">Urvan</option>
+                <option value="cuatrimoto">Cuatrimoto</option>
+
+            </select>
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-pascal">Guardar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4 text-primary">Autos Registrados</h2>
+
+    <!-- Formulario de búsqueda -->
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <input type="text" name="placa" class="form-control" placeholder="Buscar por Placa" value="{{ request.args.get('placa', '') }}">
+        </div>
+        <div class="col-md-3">
+            <input type="text" name="nombre" class="form-control" placeholder="Buscar por Nombre" value="{{ request.args.get('nombre', '') }}">
+        </div>
+        <div class="col-md-3">
+            <input type="text" name="telefono" class="form-control" placeholder="Buscar por Teléfono" value="{{ request.args.get('telefono', '') }}">
+        </div>
+        <div class="col-md-3">
+            <input type="text" name="modelo" class="form-control" placeholder="Buscar por Modelo" value="{{ request.args.get('modelo', '') }}">
+        </div>
+        <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary me-2">Buscar</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Limpiar</a>
+        </div>
+    </form>
+
+    <!-- Tabla de resultados -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Placa</th>
+                    <th>Nombre del Cliente</th>
+                    <th>Teléfono</th>
+                    <th>Modelo</th>
+                    <th>Tipo de Vehículo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if autos %}
+                    {% for auto in autos %}
+                    <tr>
+                        <td>{{ auto['placa'] }}</td>
+                        <td>{{ auto['nombre'] }}</td>
+                        <td>{{ auto['telefono'] }}</td>
+                        <td>{{ auto['modelo'] }}</td>
+                        <td>{{ auto['tipo_vehiculo'] }}</td>
+                        <td>
+                            <a href="{{ url_for('editar_auto', placa=auto['placa']) }}" 
+                            class="btn btn-sm btn-info text-white">Editar</a>
+
+                            <form action="{{ url_for('eliminar_auto') }}" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro de eliminar este auto?');">
+                                <input type="hidden" name="placa" value="{{ auto['placa'] }}">
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            </form>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6">No se encontraron autos.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

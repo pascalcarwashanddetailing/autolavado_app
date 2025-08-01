@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-4">
+    <h2 class="text-primary">Resumen de Comisiones</h2>
+</div>
+
+<!-- Tabla resumen -->
+<div class="table-responsive mb-5">
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-primary">
+            <tr>
+                <th>Lavador</th>
+                <th>Total Servicios</th>
+                <th>Comisión</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in resumen %}
+            <tr>
+                <td>{{ r['lavador'] }}</td>
+                <td>${{ "%.2f"|format(r['total']) }}</td>
+                <td>
+                  {% if r['lavador'] == '2' or r['lavador'] == 2 %}
+                    ${{ "%.2f"|format(r['total'] * 0.35) }}
+                  {% else %}
+                    ${{ "%.2f"|format(r['total'] * 0.30) }}
+                  {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Filtro por fecha -->
+<div class="mb-4">
+    <h4 class="text-secondary">Filtrar comisiones por fecha</h4>
+    <form method="GET" action="/comisiones" class="d-flex align-items-center gap-3">
+        <label for="fecha" class="form-label mb-0">Fecha:</label>
+        <input type="date" id="fecha" name="fecha" value="{{ fecha }}" class="form-control w-auto">
+        <button type="submit" class="btn btn-sm" style="background-color: #41af64; color: white;">Filtrar</button>
+    </form>
+</div>
+
+{% if fecha %}
+<p class="text-muted">Mostrando comisiones para el día: <strong>{{ fecha }}</strong></p>
+{% else %}
+<p class="text-muted">Mostrando todas las comisiones.</p>
+{% endif %}
+
+<!-- Detalle por lavado -->
+<div class="text-center mb-3">
+    <h3 class="text-primary">Detalle por Lavado</h3>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-info">
+            <tr>
+                <th>Lavador</th>
+                <th>Cliente</th>
+                <th>Modelo</th>
+                <th>Servicios</th>
+                <th>Total</th>
+                <th>Comisión</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in comisiones %}
+            <tr>
+                <td>{{ fila['lavador'] }}</td>
+                <td>{{ fila['cliente'] }}</td>
+                <td>{{ fila['modelo'] }}</td>
+                <td>{{ fila['servicios'] }}</td>
+                <td>${{ "%.2f"|format(fila['total']) }}</td>
+                <td>
+                    {% if fila['lavador'] == '2' or fila['lavador'] == 2 %}
+                        ${{ "%.2f"|format(fila['total'] * 0.35) }}
+                    {% else %}
+                        ${{ "%.2f"|format(fila['total'] * 0.30) }}
+                    {% endif %}
+                </td>
+                <td>{{ fila['estado'] }}</td>
+                <td>{{ fila['fecha'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

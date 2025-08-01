@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Editar Auto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+  <div class="bg-white shadow-md rounded-2xl p-8 w-full max-w-xl">
+    <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">Editar Auto</h1>
+
+    <form method="POST" class="space-y-4">
+      <input type="hidden" name="placa_original" value="{{ auto['placa'] }}" />
+
+      <div>
+        <label class="block text-gray-600 font-semibold mb-1">Placa:</label>
+        <input
+          type="text"
+          name="placa"
+          value="{{ auto['placa'] }}"
+          class="w-full p-2 border border-gray-300 rounded-xl focus:outline-none focus:ring focus:ring-blue-300"
+        />
+      </div>
+
+      <div>
+        <label class="block text-gray-600 font-semibold mb-1">Nombre:</label>
+        <input
+          type="text"
+          name="nombre"
+          value="{{ auto['nombre'] }}"
+          class="w-full p-2 border border-gray-300 rounded-xl focus:outline-none focus:ring focus:ring-blue-300"
+        />
+      </div>
+
+      <div>
+        <label class="block text-gray-600 font-semibold mb-1">Teléfono:</label>
+        <input
+          type="text"
+          name="telefono"
+          value="{{ auto['telefono'] }}"
+          class="w-full p-2 border border-gray-300 rounded-xl focus:outline-none focus:ring focus:ring-blue-300"
+        />
+      </div>
+
+      <div>
+        <label class="block text-gray-600 font-semibold mb-1">Modelo:</label>
+        <input
+          type="text"
+          name="modelo"
+          value="{{ auto['modelo'] }}"
+          class="w-full p-2 border border-gray-300 rounded-xl focus:outline-none focus:ring focus:ring-blue-300"
+        />
+      </div>
+
+      <div>
+        <label class="block text-gray-600 font-semibold mb-1">Tipo de Vehículo:</label>
+        <select
+          name="tipo_vehiculo"
+          class="w-full p-2 border border-gray-300 rounded-xl focus:outline-none focus:ring focus:ring-blue-300"
+        >
+          {% for tipo in ['auto', 'cam chica', 'cam mediana', 'cam grande', 'extragrande', 'otro'] %}
+            <option value="{{ tipo }}" {% if auto['tipo_vehiculo'] == tipo %}selected{% endif %}>
+              {{ tipo }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <button
+          type="submit"
+          class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-xl shadow"
+        >
+          Guardar Cambios
+        </button>
+
+        <a
+          href="{{ url_for('index') }}"
+          class="text-gray-600 hover:text-gray-900 px-4 py-2 self-center"
+        >
+          ← Volver
+        </a>
+
+        <!-- Formulario para eliminar con confirmación -->
+        <form
+          action="{{ url_for('eliminar_auto') }}"
+          method="post"
+          onsubmit="return confirm('¿Estás seguro de eliminar este auto? Esta acción no se puede deshacer.')"
+          class="inline-block"
+        >
+          <input type="hidden" name="placa" value="{{ auto['placa'] }}" />
+          <button
+            type="submit"
+            class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-xl shadow"
+          >
+            Eliminar Auto
+          </button>
+        </form>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

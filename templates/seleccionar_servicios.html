@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-4" style="max-width: 700px;">
+    <div class="card shadow">
+        <div class="card-header text-white text-center" style="background-color: #044167;">
+            <h4 class="mb-0">Seleccionar Servicios</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="/seleccionar_servicios">
+
+                <div class="mb-3">
+                    <label for="placa" class="form-label fw-bold">Buscar placa:</label>
+                    <input list="placas" name="placa" id="placa" class="form-control" placeholder="Ej. ABC123" required>
+                    <datalist id="placas">
+                        {% for p in placas %}
+                            <option value="{{ p }}">
+                        {% endfor %}
+                    </datalist>
+                </div>
+
+                <div class="mb-3">
+                    <label for="lavador" class="form-label fw-bold">Lavador:</label>
+                    <select name="lavador" id="lavador" class="form-select" required>
+                        <option value="" disabled selected>Selecciona un lavador</option>
+                        {% for lavador in lavadores %}
+                            <option value="{{ lavador }}">{{ lavador }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Servicios:</label>
+                    <div class="border rounded p-3 bg-light" style="max-height: 220px; overflow-y: auto;">
+                        {% for servicio in servicios %}
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="servicios[]" value="{{ servicio.id }}" id="servicio{{ servicio.id }}">
+                                <label class="form-check-label" for="servicio{{ servicio.id }}">
+                                    {{ servicio.nombre }}
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn w-100 text-white fw-bold" style="background-color: #41af64;">
+                    Guardar Servicios
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

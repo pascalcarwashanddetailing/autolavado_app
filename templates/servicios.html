@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-[#044167]">Tabla de Servicios</h2>
+        <p class="text-gray-600 text-lg">Consulta los precios por tipo de vehículo</p>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full border border-gray-400 shadow-md mx-auto text-sm md:text-base"
+               style="border-collapse: collapse;">
+            <thead style="background-color: #044167; color: white;">
+                <tr>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Servicio</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Auto</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Camioneta M</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Camioneta X</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Camioneta XXL</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Moto básica</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Moto acuática</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Razer</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Urvan</th>
+                    <th class="border border-gray-400 px-6 py-3 text-center">Cuatrimoto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for servicio in servicios %}
+                <tr class="bg-white">
+                    <td class="border border-gray-300 px-6 py-3 text-center text-gray-800 font-semibold">
+                        {{ servicio['nombre'] }}
+                    </td>
+
+                    {% set auto = servicio['precio_auto'] %}
+                    <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if auto is not none and auto|float > 0 %}
+                            ${{ '%.2f'|format(auto|float) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    {% set chica = servicio['precio_cam_m'] %}
+                    <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if chica is not none and chica|float > 0 %}
+                            ${{ '%.2f'|format(chica|float) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    {% set mediana = servicio['precio_cam_x'] %}
+                    <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if mediana is not none and mediana|float > 0 %}
+                            ${{ '%.2f'|format(mediana|float) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    {% set grande = servicio['precio_cam_xxl'] %}
+                    <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if grande is not none and grande|float > 0 %}
+                            ${{ '%.2f'|format(grande|float) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if servicio['costo_moto_basica'] is not none %}
+                            ${{ '%.2f'|format(servicio['costo_moto_basica']) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                        </td>
+                        <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if servicio['costo_moto_acuatica'] is not none %}
+                            ${{ '%.2f'|format(servicio['costo_moto_acuatica']) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                        </td>
+                        <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if servicio['costo_razer'] is not none %}
+                            ${{ '%.2f'|format(servicio['costo_razer']) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                        </td>
+                        <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if servicio['costo_urvan'] is not none %}
+                            ${{ '%.2f'|format(servicio['costo_urvan']) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                        </td>
+                        <td class="border border-gray-300 text-center px-6 py-2">
+                        {% if servicio['costo_cuatrimoto'] is not none %}
+                            ${{ '%.2f'|format(servicio['costo_cuatrimoto']) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                        </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registrar Cliente</title>
+</head>
+<body>
+    <h2>Registrar Cliente</h2>
+    <form method="POST">
+        <label>Placa:</label><br>
+        <input type="text" name="placa" value="{{ placa }}" readonly><br><br>
+        
+        <label>Nombre del cliente:</label><br>
+        <input type="text" name="nombre" required><br><br>
+
+        <label>Teléfono:</label><br>
+        <input type="text" name="telefono"><br><br>
+
+        <button type="submit">Guardar cliente</button>
+    </form>
+</body>
+</html>
